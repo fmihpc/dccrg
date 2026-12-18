@@ -649,6 +649,7 @@ public:
 	The number of bytes written by this function can be obtained
 	from data_size().
 	*/
+	#ifndef DCCRG_NO_MPI
 	bool write(MPI_File file, MPI_Offset offset) const
 	{
 		int ret_val = -1;
@@ -713,6 +714,7 @@ public:
 
 		return true;
 	}
+	#endif
 
 
 	/*!
@@ -720,6 +722,7 @@ public:
 
 	Returns true on success, false otherwise.
 	*/
+	#ifndef DCCRG_NO_MPI
 	bool read(MPI_File file, MPI_Offset offset)
 	{
 		int
@@ -798,6 +801,7 @@ public:
 
 		return true;
 	}
+	#endif
 
 
 	/*!

@@ -31,11 +31,15 @@ along with this program. If not, see <http://www.gnu.org/licenses/>.
 #include "cstdint"
 #include "vector"
 
+#ifndef DCCRG_NO_MPI
 #include "mpi.h"
+#endif
 
 #include "dccrg_length.hpp"
 #include "dccrg_mapping.hpp"
+#ifndef DCCRG_NO_MPI
 #include "dccrg_mpi_support.hpp"
+#endif
 #include "dccrg_topology.hpp"
 #include "dccrg_types.hpp"
 
@@ -617,6 +621,7 @@ public:
 	The number of bytes written by this function can be obtained
 	from geometry_data_size().
 	*/
+	#ifndef DCCRG_NO_MPI
 	bool write(MPI_File file, MPI_Offset offset) const
 	{
 		int ret_val = -1;
@@ -671,6 +676,7 @@ public:
 
 		return true;
 	}
+	#endif
 
 
 	/*!
@@ -680,6 +686,7 @@ public:
 	Unless you know what you're doing must be called by all processes
 	with identical arguments.
 	*/
+	#ifndef DCCRG_NO_MPI
 	bool read(MPI_File file, MPI_Offset offset)
 	{
 		int
@@ -751,6 +758,7 @@ public:
 
 		return true;
 	}
+	#endif
 
 	/*! As read(MPI_File...) but for ifstream
 	*/

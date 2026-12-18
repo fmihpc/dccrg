@@ -28,7 +28,9 @@ along with this program. If not, see <http://www.gnu.org/licenses/>.
 #include "iostream"
 
 #include "dccrg_length.hpp"
+#ifndef DCCRG_NO_MPI
 #include "dccrg_mpi_support.hpp"
+#endif
 #include "dccrg_types.hpp"
 
 
@@ -513,6 +515,7 @@ public:
 	Returns true on success, false otherwise.
 	Reads grid length in level 0 cells and cells' maximum refinement level.
 	*/
+	#ifndef DCCRG_NO_MPI
 	bool read(MPI_File file, MPI_Offset offset)
 	{
 		int
@@ -567,6 +570,7 @@ public:
 
 		return true;
 	}
+	#endif
 
 	/*! As read(MPI_File...) but for ifstream
 	*/
@@ -612,6 +616,7 @@ public:
 
 	Returns true on success, false otherwise.
 	*/
+	#ifndef DCCRG_NO_MPI
 	bool write(MPI_File file, MPI_Offset offset) const
 	{
 		int ret_val = -1;
@@ -650,6 +655,7 @@ public:
 
 		return true;
 	}
+	#endif
 
 
 	/*!

@@ -26,12 +26,16 @@ along with this program. If not, see <http://www.gnu.org/licenses/>.
 #include "cstdlib"
 #include "iostream"
 #include "limits"
+#ifndef DCCRG_NO_MPI
 #include "mpi.h"
+#endif
 #include "vector"
 
 #include "dccrg_length.hpp"
 #include "dccrg_mapping.hpp"
+#ifndef DCCRG_NO_MPI
 #include "dccrg_mpi_support.hpp"
+#endif
 #include "dccrg_topology.hpp"
 
 
@@ -483,6 +487,7 @@ public:
 	The number of bytes written by this function can be obtained
 	from geometry_data_size().
 	*/
+	#ifndef DCCRG_NO_MPI
 	bool write(MPI_File file, MPI_Offset offset) const
 	{
 		const int
@@ -504,6 +509,7 @@ public:
 
 		return true;
 	}
+	#endif
 
 
 	/*!
@@ -511,6 +517,7 @@ public:
 
 	Returns true on success, false otherwise.
 	*/
+	#ifndef DCCRG_NO_MPI
 	bool read(MPI_File file, MPI_Offset offset) const
 	{
 		int read_geometry_id = No_Geometry::geometry_id + 1;
@@ -539,6 +546,7 @@ public:
 
 		return true;
 	}
+	#endif
 
 
 	/*!
